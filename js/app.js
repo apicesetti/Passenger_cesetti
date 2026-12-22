@@ -6,7 +6,7 @@ geotab.addin.asientosPid = function () {
   var XLSX_URL = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
   var TIPOS = { camioneta: 'Camioneta', combi: 'Combi', colectivo: 'Colectivo' };
   var ASIENTOS_DEF = { camioneta: 4, combi: 15, colectivo: 45 };
-  var CFG_DEF = { descensoMin: 30, desbloqueoSeg: 60, modo: 'pid', resetIgnicion: false, ventanaHoras: 12, refrescoSeg: 5, sonidoAlertas: true, ignorados: [], pidIoxType: 4247, vistaPlano: 'ocupacion' };
+  var CFG_DEF = { descensoMin: 30, desbloqueoSeg: 60, modo: 'pid', resetIgnicion: false, ventanaHoras: 12, refrescoSeg: 5, sonidoAlertas: true, ignorados: [], pidIoxType: 4247, monitorIoxType: 4208, vistaPlano: 'ocupacion' };
   var ROLES = { pasajero: 'Pasajero', conductor: 'Conductor' };
 
   var api = null;
@@ -127,13 +127,14 @@ geotab.addin.asientosPid = function () {
     });
   }
 
-  /* Vehículos con el lector PID conectado: IOX de tipo pidIoxType (4247) en IoxAddOn. */
+  /* Vehículos con el lector conectado: en IoxAddOn, el IOX del PID de DIDCOM (pidIoxType, 4247)
+     o el monitor de pasajeros con lectora RFID (monitorIoxType, 4208), que manda las mismas tramas RUID. */
   function cargarLectores() {
     return call('Get', { typeName: 'IoxAddOn' }).then(function (rs) {
-      var tipo = Number(S.cfg.pidIoxType) || 4247;
+      var tipos = [Number(S.cfg.pidIoxType) || 4247, Number(S.cfg.monitorIoxType) || 4208];
       S.lectores = {};
       (rs || []).forEach(function (x) {
-        if (Number(x.type) === tipo && x.device && x.device.id) S.lectores[x.device.id] = new Date(x.dateTime).getTime();
+        if (tipos.indexOf(Number(x.type)) >= 0 && x.device && x.device.id) S.lectores[x.device.id] = new Date(x.dateTime).getTime();
       });
     }).catch(function () { S.lectores = {}; });
   }
