@@ -1,0 +1,19 @@
+#mapaWifi { font: 14px/20px Roboto, "Segoe UI", "Helvetica Neue", Helvetica, sans-serif; color: #1f2833; padding: 12px 16px; box-sizing: border-box; }
+#mapaWifi * { box-sizing: border-box; }
+#mapaWifi h2 { font-size: 16px; font-weight: 500; margin: 0; }
+#mapaWifi p { margin: 12px 0; }
+#mapaWifi .mw-cab, #mapaWifi .mw-bot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+#mapaWifi button { font: inherit; color: inherit; min-height: 32px; padding: 0 12px; border: 1px solid #c0ccd8; border-radius: 4px; background: #fff; cursor: pointer; }
+#mapaWifi button:hover { background: #e6ebef; }
+#mapaWifi button:focus-visible, #mapaWifi input:focus-visible { outline: 2px solid #0078d3; outline-offset: 1px; }
+#mapaWifi button.primario { background: #0078d3; border-color: #0078d3; color: #fff; }
+#mapaWifi button.primario:hover { background: #005aa8; }
+#mapaWifi .mw-lista { list-style: none; margin: 12px 0; padding: 0; }
+#mapaWifi .mw-lista button { display: flex; gap: 10px; width: 100%; padding: 8px; border: 0; border-bottom: 1px solid #d9e1e8; border-radius: 0; text-align: left; }
+#mapaWifi .mw-lista small { display: block; font-size: 12px; line-height: 16px; color: #4e677e; }
+#mapaWifi .mw-punto { flex: none; width: 12px; height: 12px; margin-top: 4px; border-radius: 50%; background: #d9480f; }
+#mapaWifi .mw-punto.vieja { background: #748faa; }
+#mapaWifi .mw-pie { font-size: 12px; line-height: 16px; color: #4e677e; }
+#mapaWifi .mw-err { padding: 8px 10px; border-radius: 4px; background: #ffeceb; color: #a3150e; }
+#mapaWifi label { display: block; margin-top: 10px; font-size: 12px; color: #4e677e; }
+#mapaWifi input { display: block; width: 100%; height: 32px; margin-top: 2px; padding: 0 8px; font-family: inherit; font-size: 14px; color: #1f2833; border: 1px solid #748faa; border-radius: 4px; }

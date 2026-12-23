@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "test": "node test/logic.test.js && node test/ui.test.js asientosPid.html"
+    "test": "node test/logic.test.js && node test/ui.test.js asientosPid.html && node test/mapaWifi.test.js"
   },
   "devDependencies": {
     "jsdom": "^24.0.0"

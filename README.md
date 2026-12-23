@@ -56,3 +56,24 @@ El add-in consulta cada 5 s (configurable) con `GetFeed` de `CustomData`, que so
 npm install
 npm test     # lógica con las tramas reales de CESETTI_TEST + interfaz con API simulada
 ```
+
+# Posición WiFi — Add-in de mapa
+
+Cuando el GO9 se queda sin señal GSM, muestra en el mapa de MyGeotab la posición que el monitor de pasajeros (ESP32) manda por WiFi a Firestore. Se instala aparte, con `configMapaWifi.json`.
+
+- **Cuándo aparece:** la posición WiFi es más de 5 min más nueva que el último dato del GO y, además, el GO figura sin comunicación o la posición cambió más de 100 m. Cuando el GO vuelve, desaparece sola.
+- **Qué dibuja:** ícono naranja con la patente en la posición WiFi (gris si tiene más de 15 min) y un círculo gris con una cruz sobre la posición vieja del GO. Un add-in no puede ocultar el ícono nativo del vehículo: la API de mapa de Geotab no lo permite.
+- **De dónde lee:** `clientes/{cliente}/vehiculos`, cruzando `deviceStatusInfo.device.serialNumber` con la serie del GO. La hora es `posicion.fecha`; `deviceStatusInfo.dateTime` es la de escritura.
+- **Qué vehículos:** solo los que el usuario puede ver en MyGeotab y pasan el filtro del mapa. Solo se consultan en Firestore los que tienen el GO atrasado.
+
+## Acceso a Firestore
+El add-in entra con una cuenta de Firebase Authentication propia, que solo puede leer. Sus datos se cargan en *Configurar* y quedan en `AddInData` de la base, no en este repositorio. Cualquier usuario de esa base podría recuperarlos, así que conviene una cuenta por cliente, limitada a ese cliente. En `firestore.rules`, dentro del bloque de `vehiculos`:
+
+```
+match /clientes/{cliente}/vehiculos/{vehiculo} {
+  allow read: if request.auth != null
+              && request.auth.uid == 'UID_DE_LA_CUENTA_DE_LECTURA'
+              && cliente == 'CLIENTE';
+  // las reglas de escritura del monitor quedan como están
+}
+```

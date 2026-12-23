@@ -1,0 +1,15 @@
+{
+  "name": "Posicion WiFi",
+  "supportEmail": "soporte@cesetti.com.ar",
+  "version": "1.0.0",
+  "items": [
+    {
+      "page": "map",
+      "title": "Posición WiFi",
+      "mapScript": {
+        "url": "https://apicesetti.github.io/Passenger_cesetti/mapaWifi.html"
+      }
+    }
+  ],
+  "isSigned": false
+}
