@@ -67,13 +67,18 @@ Cuando el GO9 se queda sin señal GSM, muestra en el mapa de MyGeotab la posici�
 - **Qué vehículos:** solo los que el usuario puede ver en MyGeotab y pasan el filtro del mapa. Solo se consultan en Firestore los que tienen el GO atrasado.
 
 ## Acceso a Firestore
-El add-in entra con una cuenta de Firebase Authentication propia, que solo puede leer. Sus datos se cargan en *Configurar* y quedan en `AddInData` de la base, no en este repositorio. Cualquier usuario de esa base podría recuperarlos, así que conviene una cuenta por cliente, limitada a ese cliente. En `firestore.rules`, dentro del bloque de `vehiculos`:
+El add-in entra con una cuenta de Firebase Authentication propia, que solo puede leer. Sus datos se cargan en *Configurar* y quedan en `AddInData` de la base, no en este repositorio. Cualquier usuario de esa base podría recuperarlos, así que va una cuenta por cliente, limitada a ese cliente.
+
+El mismo add-in sirve para todos los clientes: cada base de MyGeotab guarda su propia configuración. Para sumar un cliente:
+1. Crear su cuenta de lectura en Firebase Authentication.
+2. Crear en Firestore el documento `lectores/{UID de la cuenta}` con el campo `cliente` (texto), igual al nombre del documento en `clientes`.
+3. Instalar el add-in en la base del cliente y cargar esos datos en *Configurar*.
+
+La regla se publica una sola vez, dentro del bloque de `vehiculos` en `firestore.rules`:
 
 ```
-match /clientes/{cliente}/vehiculos/{vehiculo} {
-  allow read: if request.auth != null
-              && request.auth.uid == 'UID_DE_LA_CUENTA_DE_LECTURA'
-              && cliente == 'CLIENTE';
-  // las reglas de escritura del monitor quedan como están
-}
+allow read: if request.auth != null
+  && get(/databases/$(database)/documents/lectores/$(request.auth.uid)).data.cliente == cliente;
 ```
+
+`lectores` no debe tener ninguna regla que permita escribir desde afuera: se carga desde la consola.
